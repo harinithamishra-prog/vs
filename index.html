@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReclaimAI — Intelligent Lost & Found Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-badge">AI</span>
+      <span>Reclaim<strong>AI</strong></span>
+    </div>
+    <nav class="nav-links">
+      <a href="#report" class="active">Report / Log Item</a>
+      <a href="#matches">Potential Matches <span class="pill" id="matchCount">0</span></a>
+      <a href="#verify">Ownership Check</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Status Banner -->
+    <section class="hero-banner">
+      <div>
+        <h1>Lost &amp; Found Recovery</h1>
+        <p>Find potential matches using item names, locations, and report times.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num" id="reportCount">0</span>
+          <span class="stat-label">Saved Reports</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">Live</span>
+          <span class="stat-label">Local Matching</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- Left Column: Report / Log Submission Form -->
+      <section id="report" class="card">
+        <h2>1. Submit Lost or Found Item</h2>
+        <p class="subtitle">Submit a report to compare it with other lost and found items.</p>
+
+        <form id="itemForm">
+          <div class="toggle-group">
+            <label class="toggle-option">
+              <input type="radio" name="reportType" value="lost" checked />
+              <span>I Lost an Item</span>
+            </label>
+            <label class="toggle-option">
+              <input type="radio" name="reportType" value="found" />
+              <span>I Found an Item</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="itemTitle">Item Name &amp; Category</label>
+            <input type="text" id="itemTitle" placeholder="e.g., Navy Blue Hydro Flask / Student ID" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemLocation">Location</label>
+              <input type="text" id="itemLocation" placeholder="e.g., Central Library, 2nd Floor" required />
+            </div>
+            <div class="form-group">
+              <label for="itemTime">Date &amp; Time</label>
+              <input type="datetime-local" id="itemTime" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="itemDesc">Public Description</label>
+            <textarea id="itemDesc" rows="3" maxlength="1000" placeholder="Describe visible marks, color, brand, or other identifying details..."></textarea>
+          </div>
+
+          <div class="form-group" id="privateClueGroup">
+            <label for="privateClue">Private ownership clue (not shared)</label>
+            <textarea id="privateClue" rows="2" maxlength="500" placeholder="Add a detail only the owner would know. You'll need to answer it to verify ownership." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="file-dropzone" for="itemImage">
+              <input type="file" id="itemImage" accept="image/*" hidden />
+              <strong>Click to upload item photo</strong>
+              <span>Supports JPG, PNG, WEBP (3 MB maximum)</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">Save Report &amp; Search Matches</button>
+        </form>
+      </section>
+
+      <!-- Right Column: AI Match Result & Verification Agent -->
+      <div class="right-stack">
+        <!-- Potential Match Card -->
+        <section id="matches" class="card">
+          <div class="card-header">
+            <h2>2. Potential Matches</h2>
+            <span class="confidence-badge">Name, location &amp; time</span>
+          </div>
+          <p class="subtitle">These are suggestions, not confirmed matches. Descriptions and private clues are not used in matching.</p>
+          <div id="matchList" class="match-list" aria-live="polite">
+            <p class="empty-state">No potential matches yet. Submit both a lost report and a found report to compare them.</p>
+          </div>
+        </section>
+
+        <!-- Ownership Verification Chat -->
+        <section id="verify" class="card">
+          <div class="card-header">
+            <h2>3. Ownership Verification</h2>
+            <span class="status-dot">Private clue check</span>
+          </div>
+
+          <div class="chat-window" id="verificationMessages" aria-live="polite">
+            <div class="msg msg-ai">Choose a potential match and answer the private clue you entered with the lost-item report. Pickup details are shown only after a correct answer.</div>
+          </div>
+
+          <form class="chat-input-bar" id="verificationForm">
+            <input type="text" id="verificationAnswer" placeholder="Select a match, then enter the private clue..." maxlength="500" required />
+            <button type="submit" class="btn-secondary">Verify</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
